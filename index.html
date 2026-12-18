@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAEC & NECO Physics Preparation</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f1f5f9;
+  color: #1e293b;
+}
+header {
+  background: #064e3b;
+  color: white;
+  text-align: center;
+  padding: 25px 12px;
+}
+header h1 { margin: 5px; }
+nav {
+  background: #047857;
+  padding: 12px;
+  text-align: center;
+}
+nav a {
+  color: white;
+  margin: 8px;
+  text-decoration: none;
+  font-weight: bold;
+}
+main {
+  max-width: 850px;
+  margin: 20px auto;
+  padding: 15px;
+}
+.card {
+  background: white;
+  padding: 20px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px #ccc;
+}
+h2 { color: #047857; }
+button {
+  background: #047857;
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover { background: #065f46; }
+input {
+  width: 95%;
+  padding: 11px;
+  margin: 8px 0;
+}
+footer {
+  background: #064e3b;
+  color: white;
+  text-align: center;
+  padding: 18px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>WAEC & NECO Physics Preparation App</h1>
+<p>MOBSE, Katsina State, Nigeria</p>
+<p><b>Development of Education</b></p>
+</header>
+
+<nav>
+<a href="#register">Register</a>
+<a href="#guidelines">Guidelines</a>
+<a href="#lessons">Lessons</a>
+<a href="#exams">Examinations</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<main>
+
+<section class="card" id="register">
+<h2>Student Registration</h2>
+<input type="text" id="studentName" placeholder="Enter student full name">
+<input type="text" id="school" placeholder="Enter school name">
+<input type="text" id="studentClass" placeholder="Enter class">
+<button onclick="registerStudent()">Register Student</button>
+<p id="registrationMessage"></p>
+</section>
+
+<section class="card" id="guidelines">
+<h2>WAEC & NECO Examination Guidelines</h2>
+<ul>
+<li>Prepare a personal reading timetable.</li>
+<li>Study Physics topics regularly.</li>
+<li>Practise objective and essay questions.</li>
+<li>Study Physics practical experiments.</li>
+<li>Follow official examination instructions.</li>
+<li>Manage your examination time carefully.</li>
+</ul>
+</section>
+
+<section class="card" id="lessons">
+<h2>Physics Learning Materials</h2>
+<p>Study Physics lessons, practical work and calculations.</p>
+<ul>
+<li>Measurement and Units</li>
+<li>Motion and Forces</li>
+<li>Work, Energy and Power</li>
+<li>Heat Energy</li>
+<li>Waves and Sound</li>
+<li>Light and Optics</li>
+<li>Electricity and Magnetism</li>
+<li>Modern Physics</li>
+</ul>
+<p>PDF learning materials will be added here.</p>
+</section>
+
+<section class="card" id="exams">
+<h2>Practice Examination</h2>
+<p>Test your knowledge of secondary-school Physics.</p>
+<button onclick="startTest()">Start Practice Test</button>
+<div id="testArea"></div>
+<div id="result"></div>
+</section>
+
+<section class="card">
+<h2>Certificates</h2>
+<p>Attendance and achievement certificates will be available after the certificate features are added.</p>
+</section>
+
+<section class="card" id="contact">
+<h2>Teacher Information</h2>
+<p><b>Teacher:</b> Abdullahi Nuraddeen</p>
+<p><b>Phone:</b> 07065637946</p>
+<p><b>Location:</b> MOBSE, Katsina State, Nigeria</p>
+</section>
+
+</main>
+
+<footer>
+<p>WAEC & NECO Physics Preparation App</p>
+<p>For the Development of Education</p>
+</footer>
+
+<script>
+function registerStudent() {
+  const name = document.getElementById("studentName").value.trim();
+  const school = document.getElementById("school").value.trim();
+  const studentClass = document.getElementById("studentClass").value.trim();
+
+  if (!name || !school || !studentClass) {
+    alert("Please complete all registration fields.");
+    return;
+  }
+
+  localStorage.setItem("physicsStudent", JSON.stringify({
+    name, school, studentClass
+  }));
+
+  document.getElementById("registrationMessage").textContent =
+    "Registration completed successfully. Welcome, " + name + "!";
+}
+
+const questions = [
+  {
+    q: "What is the SI unit of force?",
+    options: ["Joule", "Newton", "Watt", "Pascal"],
+    answer: 1
+  },
+  {
+    q: "Which instrument measures temperature?",
+    options: ["Ammeter", "Barometer", "Thermometer", "Voltmeter"],
+    answer: 2
+  },
+  {
+    q: "What is the SI unit of electric current?",
+    options: ["Ampere", "Volt", "Ohm", "Watt"],
+    answer: 0
+  },
+  {
+    q: "Which energy does a moving object possess?",
+    options: ["Chemical", "Kinetic", "Potential", "Nuclear"],
+    answer: 1
+  },
+  {
+    q: "What is the speed formula?",
+    options: ["Distance × Time", "Distance ÷ Time", "Time ÷ Distance", "Mass × Acceleration"],
+    answer: 1
+  }
+];
+
+function startTest() {
+  let html = "<form id='physicsTest'>";
+  questions.forEach((question, i) => {
+    html += "<h3>" + (i + 1) + ". " + question.q + "</h3>";
+    question.options.forEach((option, j) => {
+      html += "<label><input type='radio' name='q" + i +
+        "' value='" + j + "' required> " + option + "</label><br>";
+    });
+  });
+  html += "<br><button type='submit'>Submit Answers</button></form>";
+
+  document.getElementById("testArea").innerHTML = html;
+  document.getElementById("result").textContent = "";
+
+  document.getElementById("physicsTest").onsubmit = function(event) {
+    event.preventDefault();
+    let score = 0;
+    questions.forEach((question, i) => {
+      const selected = document.querySelector(
+        "input[name='q" + i + "']:checked"
+      );
+      if (selected && Number(selected.value) === question.answer) {
+        score++;
+      }
+    });
+
+    const percentage = Math.round(score / questions.length * 100);
+    document.getElementById("result").innerHTML =
+      "<h3>Your score: " + score + "/" + questions.length +
+      " (" + percentage + "%)</h3>" +
+      (percentage >= 60 ? "You passed this practice test!" :
+      "Keep studying and try again.");
+  };
+}
+</script>
+
+</body>
+</html>
