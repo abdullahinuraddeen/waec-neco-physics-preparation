@@ -78,4 +78,37 @@ document.getElementById('examBtn').addEventListener('click',function(){
 var a=document.getElementById('examArea');document.getElementById('examResult').innerHTML='';
 var h='<form id="testForm">';
 for(var i=0;i<questions.length;i++){h+='<div class="q"><b>'+(i+1)+'. '+questions[i][0]+'</b>';for(var j=0;j<questions[i][1].length;j++){h+='<label><input type="radio" name="q'+i+'" value="'+j+'" required> '+String.fromCharCode(65+j)+'. '+questions[i][1][j]+'</label>';}h+='</div>';}
-h+='<button type="submit">Submit Answers</button></form
+h+='<button type="submit">Submit Answers</button></form>';a.innerHTML=h;
+document.getElementById('testForm').addEventListener('submit',function(e){e.preventDefault();var score=0;for(var i=0;i<questions.length;i++){var v=document.querySelector('input[name="q'+i+'"]:checked');if(v && +v.value===questions[i][2])score++;}var pct=Math.round(score/questions.length*100);var s=getStudent();localStorage.setItem('prepScore',JSON.stringify({score:score,total:questions.length,percent:pct,board:document.getElementById('board').value,studentId:s?s.id:''}));document.getElementById('examResult').innerHTML='<div class="note"><h3>Score: '+score+'/'+questions.length+' ('+pct+'%)</h3>'+(pct>=60?'You passed! Get your Achievement Certificate.':'Not yet. Revise and try again - you can retry until you pass.')+'</div>';});
+});
+function printCert(){
+var cert=document.querySelector('.certificate');
+if(!cert){alert('Create certificate first');return;}
+var w=window.open('','_blank');
+w.document.write('<html><head><title>Certificate</title><style>body{font-family:Arial,sans-serif;margin:20px}.certificate{border:8px double #075b43;text-align:center;padding:30px}.certname{font-size:26px;color:#075b43;font-weight:bold}.cert-meta{margin:10px 0;font-size:15px}img{width:180px;height:auto}</style></head><body>'+cert.outerHTML+'</body></html>');
+w.document.close();
+setTimeout(function(){w.print();},500);
+}
+function makeCert(type){
+var s=getStudent();if(!s){alert('Register first.');return;}
+var heading,desc;
+if(type==='attendance'){heading='Certificate of Attendance';desc='has participated in the Physics Preparation learning programme.';}
+else{var r=null;try{r=JSON.parse(localStorage.getItem('prepScore'));}catch(e){}if(!r||r.percent<60||r.studentId!==s.id){alert('Pass exam with 60% first.');return;}heading='Certificate of Achievement';desc='has achieved '+r.percent+'% in the '+r.board+' Physics practice examination.';}
+var date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+document.getElementById('certArea').innerHTML='<div class="certificate"><h2>'+heading+'</h2><p>This certificate is presented to</p><div class="certname">'+esc(s.name)+'</div><p>'+desc+'</p><p>School: '+esc(s.school)+' | Class: '+esc(s.cls)+'</p><div class="cert-meta"><b>Student ID:</b> '+esc(s.id)+'<br><b>Date of Completion:</b> '+date+'</div><p>Rafindadi Katsina, Katsina State, Nigeria</p><p><img src="signature.png" style="width:180px;height:auto;"><br>Teacher: Abdullahi Nuraddeen</p><p>For the Development of Education</p></div><button id="certPrintBtn">Print / Save Certificate as PDF</button>';
+document.getElementById('certPrintBtn').addEventListener('click',printCert);
+}
+document.getElementById('attBtn').addEventListener('click',function(){makeCert('attendance');});
+document.getElementById('achBtn').addEventListener('click',function(){makeCert('achievement');});
+document.getElementById('bothBtn').addEventListener('click',function(){
+var s=getStudent();if(!s){alert('Register first.');return;}
+var r=null;try{r=JSON.parse(localStorage.getItem('prepScore'));}catch(e){}
+if(!r||r.percent<60||r.studentId!==s.id){alert('Pass exam with 60% first to get both certificates.');return;}
+var date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+var c1='<div class="certificate"><h2>Certificate of Attendance</h2><p>This certificate is presented to</p><div class="certname">'+esc(s.name)+'</div><p>has participated in the Physics Preparation learning programme.</p><p>School: '+esc(s.school)+' | Class: '+esc(s.cls)+'</p><div class="cert-meta"><b>Student ID:</b> '+esc(s.id)+'<br><b>Date of Completion:</b> '+date+'</div><p>Rafindadi Katsina, Katsina State, Nigeria</p><p><img src="signature.png" style="width:180px;height:auto;"><br>Teacher: Abdullahi Nuraddeen</p><p>For the Development of Education</p></div>';
+var c2='<div class="certificate" style="page-break-before:always"><h2>Certificate of Achievement</h2><p>This certificate is presented to</p><div class="certname">'+esc(s.name)+'</div><p>has achieved '+r.percent+'% in the '+r.board+' Physics practice examination.</p><p>School: '+esc(s.school)+' | Class: '+esc(s.cls)+'</p><div class="cert-meta"><b>Student ID:</b> '+esc(s.id)+'<br><b>Date of Completion:</b> '+date+'</div><p>Rafindadi Katsina, Katsina State, Nigeria</p><p><img src="signature.png" style="width:180px;height:auto;"><br>Teacher: Abdullahi Nuraddeen</p><p>For the Development of Education</p></div>';
+var w=window.open('','_blank');w.document.write('<html><head><title>Both Certificates</title><style>body{font-family:Arial,sans-serif;margin:20px}.certificate{border:8px double #075b43;text-align:center;padding:30px}.certname{font-size:26px;color:#075b43;font-weight:bold}.cert-meta{margin:10px 0;font-size:15px}img{width:180px;height:auto}</style></head><body>'+c1+c2+'</body></html>');w.document.close();setTimeout(function(){w.print();},500);
+});
+});
+</script>
+</body></html>
