@@ -14,7 +14,7 @@
 <section class="card" id="moduleViewer"><button class="alt" id="backBtn">Back to modules</button><div id="moduleContent"></div><button id="pdfBtn">Open / Save this Module as PDF</button></section>
 <section class="card" id="exam"><h2>40-Question Objective Practice Examination</h2><p>Pass mark: 60%. You can retry until you pass.</p><button id="examBtn">Start Examination</button><div id="examArea"></div><div id="examResult"></div></section>
 <section class="card" id="essay"><h2>Essay and Theory Practice</h2><ol><li>Define distance, displacement, speed, velocity and acceleration. State SI units.</li><li>A vehicle starts from rest and accelerates at 2 m/s2 for 8 s. Calculate final velocity and displacement.</li><li>State Newton's three laws and give an example of each.</li><li>A 4 kg object moves at 5 m/s. Calculate its kinetic energy.</li><li>Describe conduction, convection and radiation with examples.</li><li>State the laws of reflection and explain refraction.</li><li>A 6 ohm resistor is connected to 12 V. Calculate current and power.</li><li>Explain how an electromagnet is made and state two uses.</li><li>Calculate pressure due to a 1.5 m column of water.</li><li>Define mechanical advantage, velocity ratio and efficiency.</li></ol></section>
-<section class="card" id="cert"><h2>Certificates</h2><p>Attendance for all registered learners. Achievement needs 60% in exam.</p><button id="attBtn">Create Attendance Certificate</button><button id="achBtn">Create Achievement Certificate</button><div id="certArea"></div></section>
+<section class="card" id="cert"><h2>Certificates</h2><p>Attendance for all registered learners. Achievement needs 60% in exam.</p><button id="attBtn">Create Attendance Certificate</button><button id="achBtn">Create Achievement Certificate</button><button id="bothBtn">Print Both Certificates (Attendance + Achievement)</button><div id="certArea"></div></section>
 <section class="card"><h2>Important Notice</h2><p>This is an independent learning resource and is not an official WAEC or NECO website.</p></section>
 <section class="card" id="teacher"><h2>About the Physics Teacher</h2><h3>Abdullahi Nuraddeen</h3><p>Qualifications: NCE, B.Sc. Physics, Science, Data Analysis</p><p>Subject: Physics</p><p>Location: Rafindadi Katsina, Katsina State, Nigeria</p><p>Phone: +2347065637946 / +2347014728504</p><p>Gmail: abdullahinuraddeen234@gmail.com</p><p style="margin-top:15px;">Signature:</p><img src="signature.png" alt="Signature" style="width:220px;max-width:100%;height:auto;"><p><b>Abdullahi Nuraddeen</b></p></section>
 </main>
@@ -78,28 +78,4 @@ document.getElementById('examBtn').addEventListener('click',function(){
 var a=document.getElementById('examArea');document.getElementById('examResult').innerHTML='';
 var h='<form id="testForm">';
 for(var i=0;i<questions.length;i++){h+='<div class="q"><b>'+(i+1)+'. '+questions[i][0]+'</b>';for(var j=0;j<questions[i][1].length;j++){h+='<label><input type="radio" name="q'+i+'" value="'+j+'" required> '+String.fromCharCode(65+j)+'. '+questions[i][1][j]+'</label>';}h+='</div>';}
-h+='<button type="submit">Submit Answers</button></form>';a.innerHTML=h;
-document.getElementById('testForm').addEventListener('submit',function(e){e.preventDefault();var score=0;for(var i=0;i<questions.length;i++){var v=document.querySelector('input[name="q'+i+'"]:checked');if(v && +v.value===questions[i][2])score++;}var pct=Math.round(score/questions.length*100);var s=getStudent();localStorage.setItem('prepScore',JSON.stringify({score:score,total:questions.length,percent:pct,board:document.getElementById('board').value,studentId:s?s.id:''}));document.getElementById('examResult').innerHTML='<div class="note"><h3>Score: '+score+'/'+questions.length+' ('+pct+'%)</h3>'+(pct>=60?'You passed! Get your Achievement Certificate.':'Not yet. Revise and try again - you can retry until you pass.')+'</div>';});
-});
-function printCert(){
-var cert=document.querySelector('.certificate');
-if(!cert){alert('Create certificate first');return;}
-var w=window.open('','_blank');
-w.document.write('<html><head><title>Certificate</title><style>body{font-family:Arial,sans-serif;margin:20px}.certificate{border:8px double #075b43;text-align:center;padding:30px}.certname{font-size:26px;color:#075b43;font-weight:bold}.cert-meta{margin:10px 0;font-size:15px}img{width:180px;height:auto}</style></head><body>'+cert.outerHTML+'</body></html>');
-w.document.close();
-setTimeout(function(){w.print();},500);
-}
-function makeCert(type){
-var s=getStudent();if(!s){alert('Register first.');return;}
-var heading,desc;
-if(type==='attendance'){heading='Certificate of Attendance';desc='has participated in the Physics Preparation learning programme.';}
-else{var r=null;try{r=JSON.parse(localStorage.getItem('prepScore'));}catch(e){}if(!r||r.percent<60||r.studentId!==s.id){alert('Pass exam with 60% first.');return;}heading='Certificate of Achievement';desc='has achieved '+r.percent+'% in the '+r.board+' Physics practice examination.';}
-var date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-document.getElementById('certArea').innerHTML='<div class="certificate"><h2>'+heading+'</h2><p>This certificate is presented to</p><div class="certname">'+esc(s.name)+'</div><p>'+desc+'</p><p>School: '+esc(s.school)+' | Class: '+esc(s.cls)+'</p><div class="cert-meta"><b>Student ID:</b> '+esc(s.id)+'<br><b>Certificate ID:</b> '+esc(s.id)+'<br><b>Date of Completion:</b> '+date+'</div><p>Rafindadi Katsina, Katsina State, Nigeria</p><p><img src="signature.png" style="width:180px;height:auto;"><br>Teacher: Abdullahi Nuraddeen</p><p>For the Development of Education</p></div><button id="certPrintBtn">Print / Save Certificate as PDF</button>';
-document.getElementById('certPrintBtn').addEventListener('click',printCert);
-}
-document.getElementById('attBtn').addEventListener('click',function(){makeCert('attendance');});
-document.getElementById('achBtn').addEventListener('click',function(){makeCert('achievement');});
-});
-</script>
-</body></html>
+h+='<button type="submit">Submit Answers</button></form
