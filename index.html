@@ -65,4 +65,12 @@ const questions=[
 function startExam(){let a=document.getElementById('examArea');document.getElementById('examResult').innerHTML='';let h='<form id="testForm">';questions.forEach((q,i)=>{h+=`<div class="q"><b>${i+1}. ${q[0]}</b>`;q[1].forEach((o,j)=>h+=`<label><input type="radio" name="q${i}" value="${j}" required> ${String.fromCharCode(65+j)}. ${o}</label>`);h+='</div>';});h+='<button type="submit">Submit Answers</button></form>';a.innerHTML=h;document.getElementById('testForm').onsubmit=e=>{e.preventDefault();let score=0;questions.forEach((q,i)=>{let v=document.querySelector(`input[name="q${i}"]:checked`);if(v&&+v.value===q[2])score++;});let pct=Math.round(score/questions.length*100);localStorage.setItem('prepScore',JSON.stringify({score,total:questions.length,percent:pct,board:document.getElementById('board').value}));document.getElementById('examResult').innerHTML=`<div class="note"><h3>Score: ${score}/${questions.length} (${pct}%)</h3>${pct>=60?'You passed the practice test.':'Revise the modules and try again.'}</div>`;};}
 function certificate(type){let s=getStudent();if(!s){alert('Register the student first.');return;}let heading,desc;if(type==='attendance'){heading='Certificate of Attendance';desc='has participated in the Physics Preparation learning programme.';}else{let r;try{r=JSON.parse(localStorage.getItem('prepScore'));}catch(e){}if(!r||r.percent<60){alert('Pass the practice objective examination with at least 60% first.');return;}heading='Certificate of Achievement';desc=`has achieved ${r.percent}% in the ${r.board} Physics practice examination.`;}document.getElementById('certArea').innerHTML=`<div class="certificate"><h2>${heading}</h2><p>This certificate is presented to</p><div class="certname">${esc(s.name)}</div><p>${desc}</p><p>School: ${esc(s.school)} | Class: ${esc(s.cls)}</p><p>Katsina State, Nigeria</p><p>_________________________<br>Teacher: Abdullahi Nuraddeen</p><p>For the Development of Education</p></div><button class="no-print" onclick="window.print()">Print / Save Certificate as PDF</button>`;}
 renderModules();
+<section id="teacher" style="padding:20px;background:#eaf3ff;border-radius:10px;margin:15px;">
+<h2>About the Physics Teacher</h2>
+<h3>Abdullahi Nuraddeen</h3>
+<p>Qualifications: NCE, B.Sc. Physics, Science Analysis</p>
+<p>Subject: Physics</p>
+<p>Location: Katsina State, Nigeria</p>
+<p>Phone: 07065637946</p>
+</section>
 </script></body></html>
